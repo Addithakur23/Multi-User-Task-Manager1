@@ -30,6 +30,22 @@
       </a>
     </div>
   </section>
-
+<script src="./config.js"></script>
+<script>
+  async function wakeupServer(){
+    try{
+      let res=await fetch(`${API_URL}/health`)
+      let data=await res.json()
+      if(data.ok){
+        console.log("Backend is ready")
+        console.log(data)
+      }
+    }catch(err){
+      console.log("Backend is still starting...")
+      console.log("Error",err.message)
+    }
+  }
+  wakeupServer()
+</script>
 </body>
 </html>
