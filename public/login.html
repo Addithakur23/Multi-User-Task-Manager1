@@ -45,8 +45,8 @@
              document.getElementById("loginForm").addEventListener("submit", async (e) => {
                  e.preventDefault()
                  const LoginBtn = document.getElementById("LoginBtn")
-                //  LoginBtn.disabled=true
-                //  LoginBtn.innerHTML=`<span class="inline-block w-5 h-5 border-4 border-white border-t-transparent rounded-full animate-spin  mr-2 align-middle"></span>Loging in`
+                 LoginBtn.disabled=true
+                 LoginBtn.innerHTML=`<span class="inline-block w-5 h-5 border-4 border-white border-t-transparent rounded-full animate-spin  mr-2 align-middle"></span>Loging in`
                  const email = document.getElementById("email").value
                  const password = document.getElementById("password").value
      
@@ -59,8 +59,8 @@
                  setTimeout(() => {
                     
                      if (data.token) {
-                        // LoginBtn.disabled=false
-                        // LoginBtn.innerHTML="Login"
+                        LoginBtn.disabled=false
+                        LoginBtn.innerHTML="Login"
                          localStorage.setItem("token", data.token);
                          document.getElementById("message").innerText = "Login successful"
                          window.location.href = "./Dashboard.html";
