@@ -1,4 +1,5 @@
 const API_URL="https://multi-user-task-manager-backend.onrender.com"
+// const API_URL="http://localhost:3000"
 let users = []
 const token = localStorage.getItem("token")
 if (!token) {
@@ -285,5 +286,5 @@ loadTasks()
 loadUsers()
 document.getElementById("logoutBtn").onclick = () => {
     localStorage.removeItem("token");
-    window.location.href = "/login.html";
+    window.location.href = "./login.html";
 }; 
