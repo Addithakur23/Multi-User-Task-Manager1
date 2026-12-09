@@ -1,0 +1,24 @@
+{
+  "name": "frontend",
+  "version": "1.0.0",
+  "description": "this is task manager where multiple can allocate their task for themselves or for others also",
+  "main": "tailwind.config.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+     "build": "tailwindcss -i ./src/input.css -o ./public/output.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Addithakur23/Multi-User-Task-Manager1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Addithakur23/Multi-User-Task-Manager1/issues"
+  },
+  "homepage": "https://github.com/Addithakur23/Multi-User-Task-Manager1#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}

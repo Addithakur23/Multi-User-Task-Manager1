@@ -27,11 +27,10 @@
                         class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
 
                 </div>
-                <button type="submit" id="LoginBtn"
-                    class=" w-full mt-4 bg-blue-500 text-white py-2 rounded hover:bg-blue-600 ">Login</button>
+                <button type="submit" id="LoginBtn" class=" w-full mt-4 bg-blue-500 text-white py-2 rounded hover:bg-blue-600 ">Login </button>
         </form>
-        <p id="message" class="text-green-500 text-sm mt-2 text-center"></p>
-
+        <p id="message" class="text-red-500 text-sm mt-2 text-center"></p>
+        <div id="LoginStatus" class="hidden mt-4 text-center"></div>
         <p class="mt-4 text-center text-gray-600 text-sm">
             Don't have an account?
             <a href="signup.html" class="text-blue-500 hover:underline">Sign up</a>
@@ -45,31 +44,40 @@
              document.getElementById("loginForm").addEventListener("submit", async (e) => {
                  e.preventDefault()
                  const LoginBtn = document.getElementById("LoginBtn")
-                 LoginBtn.disabled=true
-                 LoginBtn.innerHTML=`<span class="inline-block w-5 h-5 border-4 border-white border-t-transparent rounded-full animate-spin  mr-2 align-middle"></span>Loging in`
-                 const email = document.getElementById("email").value
-                 const password = document.getElementById("password").value
-     
-                 let res = await fetch(`${API_URL}/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) })
-                 let data = await res.json()
-                 console.log(data);
-                //  if(!data) {
-                //     document.getElementById("message").innerText = "wait"
-                //  }
-                //  setTimeout(() => {
+                 const LoginStatus= document.getElementById("LoginStatus")
+                //  LoginBtn.disabled=true
+                const email = document.getElementById("email").value
+                const password = document.getElementById("password").value
+                if(!email || !password){
+                    document.getElementById("message").innerText="Please fill all the fields"
+                    return
+                }
+                LoginBtn.innerHTML=`<span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin  mr-2 align-middle"></span>Signing in`
+                
+                let res = await fetch(`${API_URL}/login`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) })
+                let data = await res.json()
+                console.log(data);
+                if(!data.token) {
+                    LoginStatus.classList.remove("hidden")
+                    LoginStatus.innerText="Connecting to server..."
+                    setTimeout(() => {
+                        LoginStatus.innerText="Waking up the server..."
+                    }, 5000);
                     
-                     if (data.token) {
-                        LoginBtn.disabled=false
+                     }
+                        if (data.token) {
+                        // LoginBtn.disabled=false
                         LoginBtn.innerHTML="Login"
                          localStorage.setItem("token", data.token);
                          document.getElementById("message").innerText = "Login successful"
+                         document.getElementById("message").style.color="green"
                          window.location.href = "./Dashboard.html";
          
                      }
                      else {
                          document.getElementById("message").innerText = "Login failed"
+                         return
                      }
-                //  }, 2000);
              })
          }
     </script>

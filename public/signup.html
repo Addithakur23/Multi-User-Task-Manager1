@@ -30,27 +30,45 @@
 
                 </div>
             <!-- <input type="text" id="confirm_password" placeholder="Confirm password"> -->
-            <button id="submit" type="submit" class="w-full mt-4 bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition-colors">submit</button><br>
+            <button id="submitBtn" type="submit" class="w-full mt-4 bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition-colors">Submit</button><br>
+            <p id="message" class="text-red-500 text-sm mt-2 text-center"></p>
+             <div id="SignupStatus" class="hidden mt-4 text-center"></div>
              <p class="mt-4 text-center text-gray-600 text-sm">
             Already have an account?
             <a href="login.html" class="text-blue-500 hover:underline">Login</a>
         </p>
-        <p id="message" class="text-green-500 text-sm mt-2 text-center"></p>
     </div>
       <script src="./config.js"></script>
     <script>
         document.getElementById("signupForm").addEventListener("submit",async(e)=>{
             e.preventDefault()
             const username=document.getElementById("username").value
+               const submitBtn = document.getElementById("submitBtn")
             const email=document.getElementById("email").value
             const password=document.getElementById("password").value
+             const SignupStatus= document.getElementById("SignupStatus")
+            if(!username || !email || !password){
+                document.getElementById("message").innerText="Please fill all the fields"
+                    return
+            }
             let res=await fetch(`${API_URL}/signup`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username,email,password})})
-            let text=await res.text()
+            let data=await res.json()
+            submitBtn.innerHTML=`<span class="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin  mr-2 align-middle"></span>Registering...`
+            if(!res.ok){
+                    SignupStatus.classList.remove("hidden")
+                    SignupStatus.innerText="Connecting to server..."
+                    setTimeout(() => {
+                        SignupStatus.innerText="Waking up the server..."
+                    }, 5000);
+            }
             if(res.ok){
-                document.getElementById("message").innerText=text 
+                // document.getElementById("message").innerText=text 
     
                 document.getElementById("signupForm").reset()
                 window.location.href = "./login.html";
+            }
+            else{
+                document.getElementById("message").innerText="Signup Failed"
             }
 
         })
